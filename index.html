@@ -44,10 +44,265 @@
         <!-- Sidebar Navigation -->
         <aside class="md:col-span-1 bg-white p-4 rounded-xl shadow-sm border border-slate-100 h-fit space-y-2">
             <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">เมนูหลักของระบบ</h2>
-            <button onclick="showTab('dashboard')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 flex items-center space-x-2" id="nav-dashboard">
+            <button onclick="showTab('dashboard')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 flex items-center space-x-2 transition" id="nav-dashboard">
                 <span>📊</span><span>แดชบอร์ดสรุปอาการ</span>
             </button>
-            <button onclick="showTab('bleed')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center space-x-2" id="nav-bleed">
+            <button onclick="showTab('bleed')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center space-x-2 transition" id="nav-bleed">
                 <span>🩺</span><span>บันทึกอาการเลือดออก</span>
             </button>
-            <button onclick="showTab('factor')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center
+            <button onclick="showTab('factor')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center space-x-2 transition" id="nav-factor">
+                <span>💉</span><span>คำนวณสารทดแทน (Factor)</span>
+            </button>
+            <button onclick="showTab('compare')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center space-x-2 transition" id="nav-compare">
+                <span>🔍</span><span>ประเมินภาพข้อต่อ (บวม)</span>
+            </button>
+            <button onclick="showTab('knowledge')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center space-x-2 transition" id="nav-knowledge">
+                <span>📚</span><span>คลังความรู้และการปฐมพยาบาล</span>
+            </button>
+            <button onclick="showTab('report')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center space-x-2 transition" id="nav-report">
+                <span>📄</span><span>รายงานสรุปส่งแพทย์</span>
+            </button>
+        </aside>
+
+        <!-- Dynamic Content Area -->
+        <section class="md:col-span-3 space-y-6">
+
+            <!-- TAB 1: DASHBOARD -->
+            <div id="tab-dashboard" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                        <p class="text-xs text-slate-500 font-medium">บันทึกอาการเดือนนี้</p>
+                        <h3 class="text-2xl font-bold text-slate-800 mt-1">4 ครั้ง</h3>
+                        <span class="text-xs text-emerald-600 font-medium bg-emerald-50 px-2 py-0.5 rounded">ควบคุมได้ดี</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                        <p class="text-xs text-slate-500 font-medium">การฉีดยา Factor ล่าสุด</p>
+                        <h3 class="text-2xl font-bold text-blue-600 mt-1">เมื่อวานนี้</h3>
+                        <span class="text-xs text-slate-500">ขนาด 1,000 IU (Factor VIII)</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                        <p class="text-xs text-slate-500 font-medium">ระดับความเสี่ยงเฉลี่ย</p>
+                        <h3 class="text-2xl font-bold text-amber-500 mt-1">ปานกลาง (Pain 3/10)</h3>
+                        <span class="text-xs text-amber-600 bg-amber-50 px-2 py-0.5 rounded">เฝ้าระวังข้อเข่าขวา</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-800 text-base mb-4">ประวัติการบันทึกอาการล่าสุด</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-slate-50 rounded-lg flex justify-between items-center text-sm">
+                            <div>
+                                <span class="font-semibold text-slate-700">ข้อเข่าขวา (เลือดออกซ้ำ)</span>
+                                <p class="text-xs text-slate-500">ระดับความปวด: 4/10 | ฉีดยา FVIII ทดแทนแล้ว</p>
+                            </div>
+                            <span class="text-xs text-slate-400">7 ธ.ค. 2026, 08:30 น.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: BLEEDING LOG -->
+            <div id="tab-bleed" class="hidden space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-800 text-lg mb-1">บันทึกประวัติอาการเลือดออก</h3>
+                    <p class="text-xs text-slate-500 mb-4">กรอกข้อมูลรายละเอียดบริเวณที่เกิดอาการเลือดออกหรือความเจ็บปวด</p>
+                    
+                    <form onsubmit="handleBleedSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">ตำแหน่งที่เกิดอาการ</label>
+                                <select id="bleed-location" class="w-full text-sm border border-slate-200 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <option>ข้อเข่าขวา (Right Knee)</option>
+                                    <option>ข้อเข่าซ้าย (Left Knee)</option>
+                                    <option>ข้อศอกขวา (Right Elbow)</option>
+                                    <option>ข้อศอกซ้าย (Left Elbow)</option>
+                                    <option>ข้อเท้า (Ankle)</option>
+                                    <option>กล้ามเนื้อ / บริเวณอื่นๆ</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">ระดับความเจ็บปวด (Pain Scale 1-10)</label>
+                                <input type="range" min="1" max="10" value="3" class="w-full accent-blue-600" id="pain-range" oninput="document.getElementById('pain-val').innerText = this.value">
+                                <div class="text-center text-xs font-bold text-blue-600 mt-1">ระดับ <span id="pain-val">3</span> / 10</div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">รายละเอียดอาการเพิ่มเติม / สิ่งที่กระตุ้น</label>
+                            <textarea rows="3" placeholder="เช่น รู้สึกอุ่นๆ ที่ข้อต่อ ตึงขยับไม่สะดวก..." class="w-full text-sm border border-slate-200 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg text-sm transition shadow-sm">
+                            บันทึกข้อมูลอาการเลือดออก
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 3: FACTOR CALCULATOR -->
+            <div id="tab-factor" class="hidden space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-800 text-lg mb-1">คำนวณสารทดแทนตามน้ำหนักผู้ป่วย</h3>
+                    <p class="text-xs text-slate-500 mb-4">ประเมินขนาด (IU) ของสารแฟกเตอร์ที่ต้องใช้ตามระดับความรุนแรง</p>
+                    
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">น้ำหนักตัว (กิโลกรัม)</label>
+                                <input type="number" id="calc-weight" value="60" class="w-full text-sm border border-slate-200 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">ระดับความรุนแรง / เป้าหมายการรักษา</label>
+                                <select id="calc-severity" class="w-full text-sm border border-slate-200 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="25">เลือดออกข้อต่อเล็กน้อย (Target 25%)</option>
+                                    <option value="40" selected>เลือดออกข้อต่อรุนแรง / กล้ามเนื้อ (Target 40-50%)</option>
+                                    <option value="80">ผ่าตัด / เลือดออกในอวัยวะสำคัญ (Target 80-100%)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="calculateFactor()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg text-sm transition shadow-sm">
+                            คำนวณขนาดยาที่ต้องใช้
+                        </button>
+                        
+                        <div id="calc-result" class="hidden mt-4 p-4 bg-blue-50 border border-blue-100 rounded-xl text-center space-y-1">
+                            <p class="text-xs text-blue-600 font-medium">ปริมาณสารทดแทน (Factor VIII) ที่แนะนำ</p>
+                            <h4 class="text-2xl font-bold text-blue-700"><span id="result-iu">1,200</span> IU</h4>
+                            <p class="text-xs text-slate-500">คำนวณจากน้ำหนักตัวและระดับความเข้มข้นเป้าหมาย</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: COMPARE JOINT -->
+            <div id="tab-compare" class="hidden space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-800 text-lg mb-1">ประเมินเปรียบเทียบภาพถ่ายข้อต่อเพื่อดูความบวม</h3>
+                    <p class="text-xs text-slate-500 mb-4">เปรียบเทียบขนาดก่อนและหลังการรักษาหรือประคบเย็น</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">
+                            <span class="text-3xl">📷</span>
+                            <p class="text-xs font-medium text-slate-700 mt-2">ภาพก่อนการรักษา (Baseline)</p>
+                            <span class="text-[10px] text-slate-400">เส้นรอบวง: 38 ซม. (บวม)</span>
+                        </div>
+                        <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">
+                            <span class="text-3xl">📸</span>
+                            <p class="text-xs font-medium text-slate-700 mt-2">ภาพปัจจุบัน (Current)</p>
+                            <span class="text-[10px] text-slate-400">เส้นรอบวง: 35 ซม. (ยุบลง 7.8%)</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 bg-emerald-50 border border-emerald-100 rounded-lg text-center text-xs text-emerald-700 font-medium">
+                        ✨ ผลการวิเคราะห์: อาการบวมลดลงอย่างต่อเนื่อง สอดคล้องกับเกณฑ์การฟื้นตัว
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: KNOWLEDGE -->
+            <div id="tab-knowledge" class="hidden space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 space-y-4">
+                    <h3 class="font-bold text-slate-800 text-lg">คลังความรู้และการปฐมพยาบาลเบื้องต้น (R.I.C.E.)</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <h4 class="font-semibold text-blue-600">R - Rest (พักการใช้งาน)</h4>
+                            <p class="text-xs text-slate-600 mt-1">หยุดกิจกรรมบริเวณข้อต่อที่เกิดอาการทันทีเพื่อป้องกันเลือดออกเพิ่มขึ้น</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <h4 class="font-semibold text-blue-600">I - Ice (ประคบเย็น)</h4>
+                            <p class="text-xs text-slate-600 mt-1">ประคบเย็นครั้งละ 15-20 นาที ช่วยให้หลอดเลือดหดตัวและลดอาการบวมปวด</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <h4 class="font-semibold text-blue-600">C - Compression (พันกระชับ)</h4>
+                            <p class="text-xs text-slate-600 mt-1">ใช้อุปกรณ์พยุงหรือผ้ายืดพันกระชับเบาๆ ไม่ให้แน่นจนเกินไป</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <h4 class="font-semibold text-blue-600">E - Elevation (ยกสูง)</h4>
+                            <p class="text-xs text-slate-600 mt-1">ยกบริเวณที่มีอาการให้อยู่สูงกว่าระดับหัวใจเพื่อลดแรงดันเลือด</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: REPORT -->
+            <div id="tab-report" class="hidden space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-bold text-slate-800 text-lg">รายงานสรุปอาการเพื่อพบแพทย์</h3>
+                        <button onclick="alert('ดาวน์โหลดรายงานเรียบร้อยแล้ว')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium transition">
+                            📥 บันทึกเป็น PDF
+                        </button>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-4 text-sm space-y-3">
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-slate-500">ชื่อผู้ป่วย:</span>
+                            <span class="font-semibold text-slate-800">นายสุภสิทธิ์ กิจรุ่งทวีทรัพย์</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-slate-500">สถิติการเกิดเลือดออก (รอบ 30 วัน):</span>
+                            <span class="font-semibold text-slate-800">4 ครั้ง (ข้อเข่า 3, ข้อศอก 1)</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-slate-500">การใช้ยา Factor รวม:</span>
+                            <span class="font-semibold text-slate-800">4,000 IU</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 mt-auto py-4 text-center text-xs text-slate-400">
+        HemoCare Thailand Application &copy; 2026 - ระบบสารสนเทศเพื่อผู้ป่วยโรคฮีโมฟีเลีย
+    </footer>
+
+    <!-- JavaScript Controllers -->
+    <script>
+        function showTab(tabId) {
+            ['dashboard', 'bleed', 'factor', 'compare', 'knowledge', 'report'].forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                const nav = document.getElementById('nav-' + t);
+                if(el) el.classList.add('hidden');
+                if(nav) {
+                    nav.classList.remove('bg-blue-50', 'text-blue-700');
+                    nav.classList.add('text-slate-600');
+                }
+            });
+            const targetEl = document.getElementById('tab-' + tabId);
+            const targetNav = document.getElementById('nav-' + tabId);
+            if(targetEl) targetEl.classList.remove('hidden');
+            if(targetNav) {
+                targetNav.classList.add('bg-blue-50', 'text-blue-700');
+                targetNav.classList.remove('text-slate-600');
+            }
+        }
+
+        function switchRole(role) {
+            ['patient', 'caregiver', 'admin'].forEach(r => {
+                const btn = document.getElementById('btn-' + r);
+                if (btn) {
+                    if (r === role) {
+                        btn.className = 'px-3 py-1.5 rounded-md font-medium bg-white text-blue-700 shadow-sm transition';
+                    } else {
+                        btn.className = 'px-3 py-1.5 rounded-md font-medium text-white hover:bg-blue-600 transition';
+                    }
+                }
+            });
+        }
+
+        function handleBleedSubmit(e) {
+            e.preventDefault();
+            alert('บันทึกข้อมูลอาการเลือดออกเรียบร้อยแล้ว ระบบได้แจ้งเตือนไปยังแพทย์ผู้ดูแล');
+            showTab('dashboard');
+        }
+
+        function calculateFactor() {
+            const weight = parseFloat(document.getElementById('calc-weight').value) || 60;
+            const target = parseFloat(document.getElementById('calc-severity').value) || 40;
+            const iu = Math.round(weight * target * 0.5);
+            const resEl = document.getElementById('result-iu');
+            const resBox = document.getElementById('calc-result');
+            if(resEl) resEl.innerText = iu.toLocaleString();
+            if(resBox) resBox.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
