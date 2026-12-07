@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HemoCare TH - ระบบติดตามและบันทึกอาการผู้ป่วยโรคฮีโมฟีเลีย</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="bg-blue-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">🩸</span>
+                <div>
+                    <h1 class="text-lg font-bold leading-tight">HemoCare TH</h1>
+                    <p class="text-xs text-blue-100">ระบบบันทึกและติดตามอาการผู้ป่วยฮีโมฟีเลีย</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <!-- Role Switcher -->
+                <div class="bg-blue-700 p-1 rounded-lg flex text-xs">
+                    <button onclick="switchRole('patient')" id="btn-patient" class="px-3 py-1.5 rounded-md font-medium bg-white text-blue-700 shadow-sm transition">ผู้ป่วย</button>
+                    <button onclick="switchRole('caregiver')" id="btn-caregiver" class="px-3 py-1.5 rounded-md font-medium text-white hover:bg-blue-600 transition">ผู้ดูแล</button>
+                    <button onclick="switchRole('admin')" id="btn-admin" class="px-3 py-1.5 rounded-md font-medium text-white hover:bg-blue-600 transition">ผู้ดูแลระบบ</button>
+                </div>
+                <!-- Emergency Hotline -->
+                <a href="tel:1669" class="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-3 py-2 rounded-lg shadow flex items-center space-x-1 transition">
+                    <span>🚨 สายด่วน 1669</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 md:grid-cols-4 gap-6">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="md:col-span-1 bg-white p-4 rounded-xl shadow-sm border border-slate-100 h-fit space-y-2">
+            <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">เมนูหลักของระบบ</h2>
+            <button onclick="showTab('dashboard')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 flex items-center space-x-2" id="nav-dashboard">
+                <span>📊</span><span>แดชบอร์ดสรุปอาการ</span>
+            </button>
+            <button onclick="showTab('bleed')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center space-x-2" id="nav-bleed">
+                <span>🩺</span><span>บันทึกอาการเลือดออก</span>
+            </button>
+            <button onclick="showTab('factor')" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 flex items-center
